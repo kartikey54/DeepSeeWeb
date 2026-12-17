@@ -158,6 +158,21 @@ Server response will be ignored and local definition is to be used for addon loa
 ### 7. Sample code
 There are two real addons that used on some environments:
 1. "Word Map", addon uses Highcharts map to display map, instead of default OSM: `./src/addons/worldMap.ts`
-2. "Html viewer", addon displays html pages by url passed in widget `Data` (`properties.Data`) field: `./src/addons/htmlViewer.ts` 
+2. "Html viewer", addon displays html pages by url passed in widget `Data` (`properties.Data`) field: `./src/addons/htmlViewer.ts`
 
- 
+### 8. Report pages (PDF report of a dashboard)
+Addon `reportPages` (portlet `DSW.Addons.reportPages`) implements the idea [DPI-I-282](https://ideas.intersystems.com/ideas/DPI-I-282):
+organize widgets on a list or several, and then print this view in a PDF file.
+
+1. Add a widget of type portlet `DSW.Addons.reportPages` to a dashboard.
+2. The widget shows the other widgets of the dashboard on lists. Add lists, give them titles, set the order of the widgets,
+make a widget full or half width, move it to another list or take it off the report. Paper: A4 or Letter, portrait or landscape.
+The arrangement is stored with the other widget settings of the dashboard.
+3. Press "Save PDF". Each list starts a new page. Charts are printed as they are drawn on screen at that moment, pivot tables
+as text tables, other widgets as their text.
+
+A default arrangement can be set in the widget `Data` (`properties.Data`) field as JSON:
+```json
+{"title": "Monday pack", "lists": [{"title": "Orders", "widgets": ["widgetName1", {"name": "widgetName2", "size": "half"}]}]}
+```
+The PDF file is written by the addon itself in the browser: no additional library and no server call.
